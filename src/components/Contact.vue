@@ -97,8 +97,7 @@
             ></textarea>
           </div>
 
-           <p>**Currently under Development**</p>
-          <button  type="submit" class="btn btn-primary" disabled="true" >
+           <button type="submit" class="btn btn-primary" :disabled="isSubmitting">
             {{ isSubmitting ? 'Sending...' : 'Send Message' }}
           </button>
           
@@ -112,6 +111,8 @@
 </template>
 
 <script>
+import emailjs from '@emailjs/browser'
+
 export default {
   name: 'Contact',
   data() {
@@ -129,58 +130,56 @@ export default {
   },
   methods: {
     async handleSubmit() {
-      // this.isSubmitting = true
-      //this.submitMessage = ''
+      this.isSubmitting = true
+      this.submitMessage = ''
       
-      //try {
-        // Send to Formspree - Replace with your actual Formspree endpoint
-        // Sign up at https://formspree.io and get your form ID
-        //const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-          //method: 'POST',
-          //headers: {
-            //'Content-Type': 'application/json'
-          //},
-          //body: JSON.stringify({
-            //name: this.formData.name,
-            //email: this.formData.email,
-            //subject: this.formData.subject,
-            //message: this.formData.message,
-            //_replyto: this.formData.email,
-            //_to: 'dharanishpriv@gmail.com'
-          //})
-        //})
+      try {
+        // EmailJS configuration
+        const serviceId = 'service_gb5ib8h'
+        const templateId = 'template_8q1heht'
+        const publicKey = 'EfuM5WyCLHPrgEmco'
         
-        //if (response.ok) {
-          //this.isSubmitting = false
-          //this.submitSuccess = true
-          //this.submitMessage = 'Message sent successfully! I\'ll get back to you soon.'
-          
-          // Reset form
-          //this.formData = {
-            //name: '',
-            //email: '',
-            //subject: '',
-            //message: ''
-          //}
-          
-          // Clear success message after 5 seconds
-          //setTimeout(() => {
-            //this.submitMessage = ''
-            //this.submitSuccess = false
-          //}, 5000)
-        //} else {
-          //throw new Error('Failed to send message')
-        //}
-      //} catch (error) {
-        //this.isSubmitting = false
-        //this.submitSuccess = false
-        //this.submitMessage = 'Failed to send message. Please try emailing me directly at dharanishpm@gmail.com'
+        // Template parameters that will be sent to your email
+        const templateParams = {
+          from_name: this.formData.name,
+          from_email: this.formData.email,
+          subject: this.formData.subject,
+          message: this.formData.message,
+          to_email: 'dharanish677@gmail.com'
+        }
+        
+        // Send email using EmailJS
+        await emailjs.send(serviceId, templateId, templateParams, publicKey)
+        
+        this.isSubmitting = false
+        this.submitSuccess = true
+        this.submitMessage = 'Message sent successfully! I\'ll get back to you soon.'
+        
+        // Reset form
+        this.formData = {
+          name: '',
+          email: '',
+          subject: '',
+          message: ''
+        }
+        
+        // Clear success message after 5 seconds
+        setTimeout(() => {
+          this.submitMessage = ''
+          this.submitSuccess = false
+        }, 5000)
+        
+      } catch (error) {
+        console.error('EmailJS Error:', error)
+        this.isSubmitting = false
+        this.submitSuccess = false
+        this.submitMessage = 'Failed to send message. Please try emailing me directly at dharanish677@gmail.com'
         
         // Clear error message after 7 seconds
-        //setTimeout(() => {
-          //this.submitMessage = ''
-        //}, 7000)
-      //}
+        setTimeout(() => {
+          this.submitMessage = ''
+        }, 7000)
+      }
     }
   }
 }
