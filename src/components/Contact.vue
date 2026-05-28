@@ -24,11 +24,11 @@
             </div>
           </a>
           
-          <a href="https://github.com/Dharanish-PM" target="_blank" class="info-item">
+          <a href="https://github.com/dharanishpm" target="_blank" class="info-item">
             <span class="info-icon">💻</span>
             <div>
               <h4>GitHub</h4>
-              <p>github.com/Dharanish-PM</p>
+              <p>github.com/dharanishpm</p>
             </div>
           </a>
           
